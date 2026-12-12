@@ -116,10 +116,10 @@ export function Hero({
 
         <div className="relative min-h-[62svh] lg:min-h-0">
           <motion.div
-            initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
-            animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
+            initial={{ clipPath: "inset(100% 0% 0% 0% round 16px)" }}
+            animate={{ clipPath: "inset(0% 0% 0% 0% round 16px)" }}
             transition={{ duration: 1.6, ease: [0.76, 0, 0.24, 1], delay: 0.1 }}
-            className="grain absolute inset-0 overflow-hidden bg-night"
+            className="grain absolute inset-0 overflow-hidden rounded-card bg-night"
           >
             <motion.div style={{ y: imageY, scale: imageScale }} className="absolute inset-0">
               <motion.div
@@ -148,8 +148,8 @@ export function Hero({
             transition={{ duration: 1, ease, delay: 1.6 }}
             className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4 text-cream sm:left-8 sm:right-8"
           >
-            <div className="flex flex-col gap-2 border border-white/15 bg-night/40 px-5 py-4 backdrop-blur-md">
-              <span className="text-[10px] tracking-[0.3em] text-accent">SHOP THE RANGE</span>
+            <div className="flex flex-col gap-2 rounded-card border border-white/15 bg-night/40 px-5 py-4 backdrop-blur-md">
+              <span className="text-[10px] tracking-[0.3em] text-citrus">SHOP THE RANGE</span>
               <span className="font-display text-xl sm:text-2xl">{range.slice(0, 3).join(" · ")}</span>
             </div>
             <span className="hidden font-display text-sm tracking-[0.3em] [writing-mode:vertical-rl] sm:block">

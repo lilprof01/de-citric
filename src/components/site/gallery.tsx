@@ -47,7 +47,7 @@ export function Gallery({
       type="button"
       onClick={() => setOpen(i)}
       aria-label={`View ${g.alt}`}
-      className={`group relative shrink-0 snap-start overflow-hidden bg-surface-2 ${shapes[i % shapes.length]} max-lg:h-[440px] max-lg:w-[300px]`}
+      className={`group relative shrink-0 snap-start overflow-hidden rounded-card bg-surface-2 ${shapes[i % shapes.length]} max-lg:h-[440px] max-lg:w-[300px]`}
     >
       <SlotImage
         src={g.src}

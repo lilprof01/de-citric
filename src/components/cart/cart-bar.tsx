@@ -22,9 +22,9 @@ export function CartBar() {
           animate={{ y: 0 }}
           exit={{ y: "120%" }}
           transition={{ type: "spring", stiffness: 320, damping: 32 }}
-          className="fixed inset-x-3 bottom-3 z-[45] mx-auto flex max-w-[620px] items-center gap-3 border border-white/10 bg-night p-2 pl-4 text-cream shadow-[0_18px_50px_rgba(0,0,0,0.35)] md:hidden"
+          className="fixed inset-x-3 bottom-3 z-[45] mx-auto flex max-w-[620px] items-center gap-3 rounded-card border border-white/10 bg-night p-2 pl-4 text-cream shadow-[0_18px_50px_rgba(0,0,0,0.35)] md:hidden"
         >
-          <ShoppingBag className="size-5 shrink-0 text-accent" aria-hidden />
+          <ShoppingBag className="size-5 shrink-0 text-citrus" aria-hidden />
           <div className="flex min-w-0 flex-1 flex-col leading-tight">
             <span className="text-[14px] font-medium">
               {count} item{count === 1 ? "" : "s"} in your cart

@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Italiana, Jost } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { metaDescription } from "@/content/copy";
 import { getPriceList, getSettings } from "@/server/content";
 import "./globals.css";
 
-const italiana = Italiana({ variable: "--font-italiana", subsets: ["latin"], weight: "400" });
-const jost = Jost({ variable: "--font-jost", subsets: ["latin"] });
+const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 export async function generateMetadata(): Promise<Metadata> {
   const [{ business }, priceList] = await Promise.all([getSettings(), getPriceList()]);
@@ -46,8 +46,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8f4f9" },
-    { media: "(prefers-color-scheme: dark)", color: "#110c15" },
+    { media: "(prefers-color-scheme: light)", color: "#fcfbf5" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d1711" },
   ],
 };
 
@@ -56,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${italiana.variable} ${jost.variable} antialiased`}
+      className={`${fraunces.variable} ${inter.variable} antialiased`}
     >
       <body className="min-h-dvh">
         <Providers>{children}</Providers>

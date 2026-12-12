@@ -4,32 +4,37 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* De-citric: palette C, emerald + citrus (chosen 2026-12-12). */
 :root {
-  --bg: #f8f4f9;
-  --surface: #efe7f3;
-  --surface-2: #e4d7ec;
-  --ink: #1a1220;
-  --muted: #5f5268;
-  --line: #dacde2;
-  --accent: #9b6fc4;
-  --accent-ink: #5b2d86;
-  --on-accent: #1d0f2a;
-  --night: #150f1a;
-  --night-2: #1f1726;
-  --cream: #f3edf7;
+  --bg: #fcfbf5;
+  --surface: #f3f4ea;
+  --surface-2: #e5edd9;
+  --ink: #11201a;
+  --muted: #52625a;
+  --line: #dde3d3;
+  --accent: #1f6b45;
+  --accent-ink: #154a30;
+  --on-accent: #ffffff;
+  --citrus: #c8d45a;
+  --night: #10241a;
+  --night-2: #173022;
+  --cream: #f3f4ea;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #110c15;
-  --surface: #1a1420;
-  --surface-2: #241c2b;
-  --ink: #f3edf7;
-  --muted: #ab9fb4;
-  --line: #362b3e;
-  --accent: #b48ddb;
-  --accent-ink: #cdb0ea;
-  --on-accent: #1d0f2a;
+  --bg: #0d1711;
+  --surface: #142219;
+  --surface-2: #1b2d21;
+  --ink: #f0f3e9;
+  --muted: #a2b1a7;
+  --line: #28392d;
+  --accent: #5fc38c;
+  --accent-ink: #93dbb2;
+  --on-accent: #0d1711;
+  --citrus: #d7e06e;
+  --night: #09120d;
+  --night-2: #112018;
   color-scheme: dark;
 }
 
@@ -46,8 +51,10 @@
   --color-night: var(--night);
   --color-night-2: var(--night-2);
   --color-cream: var(--cream);
-  --font-display: var(--font-italiana), "Didot", Georgia, serif;
-  --font-sans: var(--font-jost), system-ui, sans-serif;
+  --color-citrus: var(--citrus);
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --radius-card: 16px;
   --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
 }
 

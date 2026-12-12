@@ -401,10 +401,10 @@ function PaymentPanel({
   ];
   return (
     <div className="flex flex-col gap-6 px-5 py-7 sm:px-8">
-      <div className="grain relative flex flex-col gap-5 bg-night p-6 text-cream sm:p-7">
+      <div className="grain relative flex flex-col gap-5 overflow-hidden rounded-card bg-night p-6 text-cream sm:p-7">
         <div className="flex items-center gap-3">
-          <Landmark className="size-5 text-accent" aria-hidden />
-          <span className="text-[12px] font-medium tracking-[0.25em] text-accent">
+          <Landmark className="size-5 text-citrus" aria-hidden />
+          <span className="text-[12px] font-medium tracking-[0.25em] text-citrus">
             PAY BY TRANSFER
           </span>
         </div>
@@ -497,7 +497,7 @@ function Detail({ term, value, copy }: { term: string; value: string; copy?: boo
             type="button"
             onClick={onCopy}
             aria-label={copied ? "Copied" : `Copy ${term.toLowerCase()}`}
-            className="grid size-8 shrink-0 place-items-center rounded-full border border-white/20 transition-colors hover:border-accent hover:text-accent"
+            className="grid size-8 shrink-0 place-items-center rounded-full border border-white/20 transition-colors hover:border-citrus hover:text-citrus"
           >
             {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
           </button>

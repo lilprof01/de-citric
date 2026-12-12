@@ -67,7 +67,7 @@ export function SiteHeader({
             className={cn("relative z-10 flex flex-col leading-none", open && "text-cream")}
             aria-label={`${name} home`}
           >
-            <span className="font-display text-[24px] tracking-[0.24em] lg:text-[28px]">DE-CITRIC</span>
+            <span className="whitespace-nowrap font-display text-[21px] tracking-[0.14em] sm:text-[24px] sm:tracking-[0.2em] lg:text-[28px]">DE-CITRIC</span>
             <span className="mt-1 text-[9px] tracking-[0.42em] text-accent-ink">SKINCARE</span>
           </a>
 
@@ -163,7 +163,7 @@ export function SiteHeader({
                     transition={{ duration: 0.7, delay: 0.25 + i * 0.06, ease: [0.22, 1, 0.36, 1] }}
                     className="flex items-baseline gap-4 py-1 font-display text-[52px] leading-tight"
                   >
-                    <span className="font-sans text-xs tracking-[0.2em] text-accent">0{i + 1}</span>
+                    <span className="font-sans text-xs tracking-[0.2em] text-citrus">0{i + 1}</span>
                     {l.label}
                   </motion.a>
                   {l.href === "#services" && pages.length > 0 && (
@@ -174,7 +174,7 @@ export function SiteHeader({
                       className="flex flex-wrap gap-x-5 gap-y-2 pb-3 pl-9 text-[12px] uppercase tracking-[0.18em] text-cream/70"
                     >
                       {pages.map((p) => (
-                        <Link key={p.slug} href={p.href} onClick={() => toggle(false)} className="py-1 hover:text-accent">
+                        <Link key={p.slug} href={p.href} onClick={() => toggle(false)} className="py-1 hover:text-citrus">
                           {p.label}
                         </Link>
                       ))}
@@ -195,7 +195,7 @@ export function SiteHeader({
                   toggle(false);
                   setCartOpen(true);
                 }}
-                className="bg-accent px-6 py-4 text-xs font-semibold tracking-[0.22em] text-night"
+                className="bg-accent px-6 py-4 text-xs font-semibold tracking-[0.22em] text-on-accent"
               >
                 VIEW CART
               </button>

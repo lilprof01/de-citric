@@ -123,9 +123,9 @@ export function ClipReveal({
 }) {
   return (
     <motion.div
-      className={cn("overflow-hidden", className)}
-      initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
-      whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
+      className={cn("overflow-hidden rounded-card", className)}
+      initial={{ clipPath: "inset(100% 0% 0% 0% round 16px)" }}
+      whileInView={{ clipPath: "inset(0% 0% 0% 0% round 16px)" }}
       viewport={{ once: true, margin: "-10% 0px" }}
       transition={{ duration: 1.4, ease, delay }}
     >

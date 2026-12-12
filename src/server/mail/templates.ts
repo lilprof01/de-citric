@@ -7,18 +7,18 @@ import type { Mail } from "./send";
 
 // Site palette (light theme). Fonts fall back to the system ones in most mail apps.
 const C = {
-  bg: "#f8f4f9",
+  bg: "#fcfbf5",
   card: "#ffffff",
-  surface: "#efe7f3",
-  ink: "#1a1220",
-  muted: "#5f5268",
-  line: "#dacde2",
-  accent: "#9b6fc4",
-  onAccent: "#1d0f2a",
-  accentInk: "#5b2d86",
+  surface: "#f3f4ea",
+  ink: "#11201a",
+  muted: "#52625a",
+  line: "#dde3d3",
+  accent: "#1f6b45",
+  onAccent: "#ffffff",
+  accentInk: "#154a30",
 };
-const DISPLAY = `'Italiana','Didot',Georgia,serif`;
-const SANS = `'Jost',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif`;
+const DISPLAY = `'Fraunces',Georgia,serif`;
+const SANS = `'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif`;
 
 export function escapeHtml(value: string): string {
   return value

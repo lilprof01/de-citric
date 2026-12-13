@@ -26,12 +26,7 @@ export type SettingsRow = {
   tiktokHandle: string;
   tiktokLikes: string;
   addressLines: string[];
-  mapQuery: string;
-  lat: number;
-  lng: number;
-  mapUrl: string;
   areaServed: string[];
-  googleBusinessUrl: string | null;
   bankName: string;
   accountNumber: string;
   accountName: string;
@@ -88,44 +83,12 @@ export function BusinessForm({ s }: { s: SettingsRow }) {
           <input name="tiktokLikes" required maxLength={12} defaultValue={s.tiktokLikes} className={inputClass} />
         </Field>
       </div>
-      <Field
-        label="Google Business Profile link (optional)"
-        hint="Once Google approves your profile, open it, tap Share, copy the link and paste it here. It helps Google connect this site to your listing."
-      >
-        <input
-          name="googleBusinessUrl"
-          type="url"
-          maxLength={300}
-          placeholder="https://share.google/..."
-          defaultValue={s.googleBusinessUrl ?? ""}
-          className={inputClass}
-        />
-      </Field>
       <Field label="Address" hint="One line each, up to 4 lines.">
         <textarea name="addressLines" required rows={3} defaultValue={s.addressLines.join("\n")} className={textarea} />
       </Field>
       <Field label="Areas served" hint="One place per line.">
         <textarea name="areaServed" required rows={4} defaultValue={s.areaServed.join("\n")} className={textarea} />
       </Field>
-      <details className="flex flex-col gap-5">
-        <summary className="cursor-pointer text-[14px] text-muted">Map settings</summary>
-        <div className="mt-5 flex flex-col gap-5">
-          <Field label="Google Maps link">
-            <input name="mapUrl" required defaultValue={s.mapUrl} className={inputClass} />
-          </Field>
-          <Field label="Map search text" hint="What the embedded map searches for.">
-            <input name="mapQuery" required maxLength={150} defaultValue={s.mapQuery} className={inputClass} />
-          </Field>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Field label="Latitude">
-              <input name="lat" inputMode="decimal" required defaultValue={String(s.lat)} className={inputClass} />
-            </Field>
-            <Field label="Longitude">
-              <input name="lng" inputMode="decimal" required defaultValue={String(s.lng)} className={inputClass} />
-            </Field>
-          </div>
-        </div>
-      </details>
     </EditorForm>
   );
 }

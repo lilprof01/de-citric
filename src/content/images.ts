@@ -19,7 +19,7 @@ export type ImageDefault = {
 const d = (file: string, alt: string): ImageDefault => ({ src: `/images/defaults/${file}`, alt });
 
 export const imageDefaults = {
-  "story-1": d("makeup-b.jpg", "Mayowa Adejare, founder of De-citric"),
+  "story-1": d("makeup-b.jpg", "Mayowa Adejare, CEO of De-citric"),
 
   // Stock stand-ins until her own product shots arrive. Free Pexels licence (pexels.com/license),
   // photo ids: soaps 16244100, face 6690236, body 30754235, lips 925802, hair 7795850, sets 14977430.

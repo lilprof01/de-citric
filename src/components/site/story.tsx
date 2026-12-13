@@ -32,7 +32,7 @@ export function Story({ business, image }: { business: Business; image: ImageDef
               </blockquote>
             </Reveal>
             <Reveal delay={0.3} as="p" className="text-[15px] text-cream/80">
-              <span className="text-citrus">{business.owner}</span>, founder
+              <span className="text-citrus">{business.owner}</span>, CEO
             </Reveal>
           </div>
         </div>

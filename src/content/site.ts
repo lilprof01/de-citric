@@ -235,8 +235,13 @@ export const resultAlt = {
 
 export const story = {
   heading: "Made with care, for your glow.",
-  /** Paragraphs name the owner, so they are built in src/content/copy.ts (storyParagraphs). */
-  images: [defaultImage("story-1").src, defaultImage("story-2").src],
+  /** Shown big on the story band, signed by the owner. DRAFT: owner to approve. */
+  quote: "I made these for my own skin first.",
+  values: [
+    { title: "Handmade", body: "Soaps and creams made by hand, with care in every batch." },
+    // `link` = words shown as a WhatsApp link, then `after`.
+    { title: "Ask us anything", body: "Not sure what suits your skin?", link: "Message us", after: "and we will help you choose." },
+  ],
 };
 
 export const experienceSteps = [

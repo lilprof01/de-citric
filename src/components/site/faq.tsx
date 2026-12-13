@@ -34,9 +34,11 @@ export function Faq({ faqs }: { faqs: FaqItem[] }) {
                     </span>
                   </Accordion.Trigger>
                 </Accordion.Header>
+                {/* forceMount keeps every answer in the HTML for search engines; h-0 keeps closed ones shut
+                    after the closing animation (it has no fill mode, so the height would spring back). */}
                 <Accordion.Content
                   forceMount
-                  className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+                  className="overflow-hidden data-[state=closed]:h-0 data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
                 >
                   <p className="max-w-[620px] pb-7 text-[16px] leading-relaxed text-muted">{f.a}</p>
                 </Accordion.Content>

@@ -12,10 +12,11 @@
   --ink: #11201a;
   --muted: #52625a;
   --line: #dde3d3;
-  --accent: #1f6b45;
-  --accent-ink: #154a30;
+  --accent: #006838;
+  --accent-ink: #004a28;
   --on-accent: #ffffff;
-  --citrus: #c8d45a;
+  --citrus: #f8c024;
+  --forest: #006838;
   --night: #10241a;
   --night-2: #173022;
   --cream: #f3f4ea;
@@ -29,10 +30,11 @@
   --ink: #f0f3e9;
   --muted: #a2b1a7;
   --line: #28392d;
-  --accent: #5fc38c;
-  --accent-ink: #93dbb2;
+  --accent: #64b444;
+  --accent-ink: #a5d98c;
   --on-accent: #0d1711;
-  --citrus: #d7e06e;
+  --citrus: #f8c024;
+  --forest: #0b3f22;
   --night: #09120d;
   --night-2: #112018;
   color-scheme: dark;
@@ -52,6 +54,7 @@
   --color-night-2: var(--night-2);
   --color-cream: var(--cream);
   --color-citrus: var(--citrus);
+  --color-forest: var(--forest);
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --radius-card: 16px;
@@ -113,21 +116,5 @@
   }
 }
 
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
 
-@utility animate-marquee {
-  animation: marquee var(--marquee-duration, 40s) linear infinite;
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none;
-  }
-}

@@ -1,5 +1,5 @@
 import "server-only";
-import { defaultImage, type ImageKey } from "@/content/images";
+import { newCategoryPhoto, type ImageKey } from "@/content/images";
 import type { SiteContent } from "@/content/site";
 import { hhmm, hoursSummary } from "@/lib/hours";
 import { getCategoryRows, getPriceList, getReviews } from "./catalog";
@@ -49,8 +49,8 @@ export async function getSiteContent(): Promise<SiteContent> {
   const categories = categoryRows.map((c) => {
     const upload = media.categoryUploads[c.slug];
     if (upload) return { ...c, image: upload.src, imageFallback: upload.fallback };
-    // A category added in the back office has no bundled default: it borrows the hero photo.
-    const image = media.images[`category:${c.slug}` as ImageKey] ?? defaultImage("hero");
+    // A category added in the back office has no bundled default: it shows the stand-in photo.
+    const image = media.images[`category:${c.slug}` as ImageKey] ?? newCategoryPhoto;
     return { ...c, image: image.src };
   });
 

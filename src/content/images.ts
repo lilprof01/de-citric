@@ -19,18 +19,20 @@ export type ImageDefault = {
 const d = (file: string, alt: string): ImageDefault => ({ src: `/images/defaults/${file}`, alt });
 
 export const imageDefaults = {
-  hero: d("hero-a.jpg", "Portrait of a woman with full lashes and defined brows"),
-  "story-1": d("makeup-b.jpg", "Make-up artist applying eye make-up"),
-  "story-2": d("lash-b.jpg", "Lash extensions being applied"),
+  "story-1": d("makeup-b.jpg", "Mayowa Adejare, founder of De-citric"),
 
-  // Placeholder photos until the product shots arrive (step 4/6).
-  "category:soaps": d("lash-d.jpg", ""),
-  "category:face": d("brow-a.jpg", ""),
-  "category:body": d("pedi-a.jpg", ""),
-  "category:lips": d("eye-a.jpg", ""),
-  "category:hair": d("hair-b.jpg", ""),
-  "category:sets": d("nail-b.jpg", ""),
+  // Stock stand-ins until her own product shots arrive. Free Pexels licence (pexels.com/license),
+  // photo ids: soaps 16244100, face 6690236, body 30754235, lips 925802, hair 7795850, sets 14977430.
+  "category:soaps": d("category-soaps.jpg", ""),
+  "category:face": d("category-face.jpg", ""),
+  "category:body": d("category-body.jpg", ""),
+  "category:lips": d("category-lips.jpg", ""),
+  "category:hair": d("category-hair.jpg", ""),
+  "category:sets": d("category-sets.jpg", ""),
 } satisfies Record<string, ImageDefault>;
+
+/** Not a slot: what a category added in the back office shows until its photo is uploaded. */
+export const newCategoryPhoto = d("hero-a.jpg", "");
 
 export type ImageKey = keyof typeof imageDefaults;
 

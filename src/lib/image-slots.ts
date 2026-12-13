@@ -16,20 +16,17 @@ export type SlotMeta = {
 };
 
 export const mainSlots = {
-  hero: {
-    title: "Main photo",
-    where: "Top of the home page, next to the headline.",
-    aspect: "3 / 4",
-    position: "50% 30%",
+  "story-1": {
+    title: "Your photo",
+    where: "“Our story” section, shown as a circle next to your quote. Keep your face in the middle.",
+    aspect: "1 / 1",
     altEditable: true,
   },
-  "story-1": { title: "Story, large photo", where: "“Our story” section.", aspect: "4 / 5", altEditable: true },
-  "story-2": { title: "Story, small photo", where: "“Our story” section, overlapping the large one.", aspect: "1 / 1", altEditable: true },
 } satisfies Record<string, SlotMeta>;
 
 export const categorySlotMeta: Omit<SlotMeta, "title"> = {
-  where: "Photo on the category card in the shop.",
-  aspect: "1 / 1",
+  where: "Category card at the top of the home page (a small square in Collections on phones).",
+  aspect: "4 / 5",
   altEditable: false,
 };
 

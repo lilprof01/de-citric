@@ -40,7 +40,7 @@ export default async function Image() {
         alignItems: "center",
         justifyContent: "space-between",
         padding: "0 88px",
-        background: "radial-gradient(circle at 80% 40%, #1f6b45 0%, #154a30 36%, #10241a 74%)",
+        background: "radial-gradient(circle at 80% 40%, #006838 0%, #004a28 36%, #10241a 74%)",
         color: "#f3f4ea",
         fontFamily: "Fraunces",
       }}
@@ -48,9 +48,9 @@ export default async function Image() {
       <div style={{ display: "flex", flexDirection: "column" }}>
         <div style={{ fontSize: wordmarkSize, letterSpacing: "0.08em", lineHeight: 1 }}>{wordmark}</div>
         {subline && (
-          <div style={{ marginTop: 18, fontSize: 28, letterSpacing: "0.45em", color: "#c8d45a" }}>{subline}</div>
+          <div style={{ marginTop: 18, fontSize: 28, letterSpacing: "0.45em", color: "#f8c024" }}>{subline}</div>
         )}
-        <div style={{ marginTop: 40, width: 96, height: 3, borderRadius: 2, background: "#c8d45a" }} />
+        <div style={{ marginTop: 40, width: 96, height: 3, borderRadius: 2, background: "#f8c024" }} />
         <div style={{ marginTop: 36, fontSize: 36 }}>Glow soaps · Face & body creams · Lip & hair care</div>
         <div style={{ marginTop: 14, fontSize: 28, color: "#e5edd9" }}>Delivery across Nigeria</div>
       </div>
@@ -64,7 +64,7 @@ export default async function Image() {
           justifyContent: "center",
           borderRadius: 48,
           background: "#f3f4ea",
-          color: "#154a30",
+          color: "#004a28",
           fontSize: 112,
           letterSpacing: "-0.02em",
         }}

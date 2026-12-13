@@ -73,12 +73,12 @@ export default async function ImagesPage() {
         </p>
       </div>
 
-      <ImageSection title="MAIN PHOTOS" slots={main} />
       <ImageSection
         title="CATEGORIES"
-        note="A category you add gets its own spot here. Until you upload one, it shows the main photo."
+        note="These cards sit at the top of the home page, in this order. A category you add gets its own spot here. Until you upload one, it shows a stand-in photo."
         slots={categorySlots}
       />
+      <ImageSection title="OUR STORY" slots={main} />
       <ImageSection
         title="RESULTS (BEFORE / AFTER)"
         note="Six before/after pairs, in the order they appear. Visitors drag a line across each pair to compare, so take both photos from the same angle, distance and light. Only post customers' photos with their permission. Until you upload a photo, the site shows an empty frame."

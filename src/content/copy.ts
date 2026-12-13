@@ -31,12 +31,17 @@ export function metaDescription(priceList: ProductPrice[]) {
     .join(" ");
 }
 
-export function storyParagraphs(business: SiteContent["business"]) {
+/** Story paragraphs. A paragraph's `link` is the closing words, shown as a WhatsApp link. */
+export function storyParagraphs(business: SiteContent["business"]): { text: string; link?: string }[] {
   return [
-    `${business.name} is the work of ${business.owner}. It started with the products she made for her own skin, and grew into a range of soaps, creams and lip care her customers come back for.`,
-    "Every product is made in small batches and packed with care, so what reaches your door is fresh and ready to use. No guesswork: if you are not sure what suits your skin, just ask.",
+    {
+      text: `${business.name} is the work of ${business.owner}. It started with the products she made for her own skin, and grew into a range of soaps, creams and lip care her customers come back for.`,
+    },
+    { text: "No guesswork: if you are not sure what suits your skin,", link: "reach out for a consultation" },
   ];
 }
+
+export const consultationMessage = "Hi De-citric, I would like a skin consultation. My skin type is:";
 
 export function policyItems() {
   return [

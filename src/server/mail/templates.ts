@@ -13,9 +13,9 @@ const C = {
   ink: "#11201a",
   muted: "#52625a",
   line: "#dde3d3",
-  accent: "#1f6b45",
+  accent: "#006838",
   onAccent: "#ffffff",
-  accentInk: "#154a30",
+  accentInk: "#004a28",
 };
 const DISPLAY = `'Fraunces',Georgia,serif`;
 const SANS = `'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif`;

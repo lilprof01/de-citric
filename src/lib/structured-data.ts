@@ -33,12 +33,12 @@ function offer(item: PriceItem) {
 }
 
 /**
- * Her uploaded photos (hero, story). Bundled stock defaults are never listed:
+ * Her uploaded photos (story). Bundled stock defaults are never listed:
  * the stock licence must not imply they show her work. An upload carries `fallback`.
  * Before/after result photos are customers' skin, so they are left out on purpose.
  */
 function uploadedPhotos({ images }: Pick<SiteContent, "images">): string[] {
-  const urls = [images.hero, images["story-1"], images["story-2"]].filter((img) => img.fallback).map((img) => img.src);
+  const urls = [images["story-1"]].filter((img) => img.fallback).map((img) => img.src);
   return [...new Set(urls)];
 }
 

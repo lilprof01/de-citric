@@ -42,7 +42,7 @@ export default async function CategoriesPage() {
         <div className="flex flex-col gap-2">
           <h2 className={labelClass}>ADD A CATEGORY</h2>
           <p className="text-[14px] text-muted">
-            A new category shows the main photo until you upload its own on the Photos page.
+            A new category shows a stand-in photo until you upload its own on the Photos page.
           </p>
         </div>
         <AddCategoryForm />

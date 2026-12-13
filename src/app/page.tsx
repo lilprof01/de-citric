@@ -4,7 +4,6 @@ import { Faq } from "@/components/site/faq";
 import { FloatingWhatsApp } from "@/components/site/floating-whatsapp";
 import { Results } from "@/components/site/results";
 import { Hero } from "@/components/site/hero";
-import { Marquee } from "@/components/site/marquee";
 import { Prices } from "@/components/site/prices";
 import { Reviews } from "@/components/site/reviews";
 import { ScrollToTop } from "@/components/site/scroll-to-top";
@@ -31,12 +30,11 @@ export default async function Home() {
       <main>
         <Hero
           tagline={business.tagline}
-          image={images.hero}
-          range={categories.filter((c) => c.visible).sort((a, b) => a.sortOrder - b.sortOrder).map((c) => c.name)}
+          categories={categories.filter((c) => c.visible).sort((a, b) => a.sortOrder - b.sortOrder)}
+          priceList={priceList}
         />
-        <Marquee categories={categories} />
         <Services categories={categories} priceList={priceList} />
-        <Story business={business} images={[images["story-1"], images["story-2"]]} />
+        <Story business={business} image={images["story-1"]} />
         <Experience />
         <Results
           results={content.results}
@@ -46,6 +44,7 @@ export default async function Home() {
         <Prices categories={categories} priceList={priceList} whatsapp={business.whatsapp} />
         <Reviews
           reviews={content.reviews}
+          tiktok={business.tiktok}
           tiktokHandle={business.tiktokHandle}
         />
         <Faq faqs={faqList(content)} />

@@ -9,7 +9,7 @@ import { Reveal, SplitWords } from "@/components/motion";
 import { policyItems } from "@/content/copy";
 import type { Category, PriceItem } from "@/content/site";
 import { whatsappLink } from "@/lib/utils";
-import { PriceRowContent, priceRowClass } from "./price-row";
+import { ProductCard } from "./product-card";
 
 const policyIcons = [Wallet, Truck, BadgeCheck];
 
@@ -28,7 +28,6 @@ export function Prices({
     .sort((a, b) => a.sortOrder - b.sortOrder);
   const { shownCategory } = useCart();
   const [picked, setPicked] = useState<string | undefined>();
-  const [hovered, setHovered] = useState<string | null>(null);
   // A category card's "shop" button wins until the visitor picks a tab themselves.
   const [lastShown, setLastShown] = useState(shownCategory);
   if (shownCategory !== lastShown) {
@@ -60,29 +59,20 @@ export function Prices({
         <Tabs.Root
           value={tab}
           onValueChange={setPicked}
-          className="mx-auto mt-14 max-w-[900px]"
+          className="mx-auto mt-14 max-w-[1100px]"
         >
           <Reveal>
             <Tabs.List
               aria-label="Product categories"
-              onMouseLeave={() => setHovered(null)}
-              className="flex flex-wrap justify-center gap-1 border-b border-line pb-px sm:gap-2"
+              className="flex flex-wrap justify-center gap-2"
             >
               {categories.map((c) => (
                 <Tabs.Trigger
                   key={c.id}
                   value={c.id}
-                  onMouseEnter={() => setHovered(c.id)}
-                  className="relative cursor-pointer px-3 py-4 text-[11px] font-medium tracking-[0.2em] text-muted transition-colors hover:text-ink data-[state=active]:text-ink sm:px-5 sm:text-[12px]"
+                  className="h-11 cursor-pointer rounded-full border border-line bg-bg px-5 text-[14px] font-medium text-muted transition-colors hover:border-accent hover:text-ink data-[state=active]:border-accent data-[state=active]:bg-accent data-[state=active]:text-on-accent"
                 >
-                  {c.name.toUpperCase()}
-                  {(hovered ?? tab) === c.id && (
-                    <motion.span
-                      layoutId="price-tab"
-                      className="absolute inset-x-3 -bottom-px h-0.5 bg-accent"
-                      transition={{ type: "spring", stiffness: 400, damping: 34 }}
-                    />
-                  )}
+                  {c.name}
                 </Tabs.Trigger>
               ))}
             </Tabs.List>
@@ -95,7 +85,7 @@ export function Prices({
                 initial="hidden"
                 animate={tab === c.id ? "show" : "hidden"}
                 variants={{ show: { transition: { staggerChildren: 0.04 } } }}
-                className="mt-6"
+                className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5"
               >
                 {items
                   .filter((p) => p.categoryId === c.id)
@@ -111,9 +101,8 @@ export function Prices({
                           transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
                         },
                       }}
-                      className={priceRowClass}
                     >
-                      <PriceRowContent item={p} />
+                      <ProductCard item={p} categoryName={c.name} />
                     </motion.li>
                   ))}
               </motion.ul>

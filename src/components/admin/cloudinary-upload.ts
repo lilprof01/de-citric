@@ -27,8 +27,13 @@ export function uploadToCloudinary(
         const res = JSON.parse(xhr.responseText) as { public_id?: string; error?: { message?: string } };
         if (xhr.status === 200 && res.public_id) return resolve({ publicId: res.public_id });
         console.warn("[upload] rejected", xhr.status, res.error?.message);
+        const message = res.error?.message ?? "";
+        // 401 = our Cloudinary keys are wrong (e.g. "Invalid Signature ... allowed_formats=..."), not her photo.
+        if (xhr.status === 401 || /signature|api_key|api_secret/i.test(message)) {
+          return resolve({ error: "Photo uploads are not set up correctly (Cloudinary keys). Ask your developer." });
+        }
         resolve({
-          error: /format/i.test(res.error?.message ?? "") ? "Use a JPG, PNG or WebP photo." : "Upload failed. Try again.",
+          error: /file format|invalid image/i.test(message) ? "Use a JPG, PNG or WebP photo." : "Upload failed. Try again.",
         });
       } catch {
         resolve({ error: "Upload failed. Try again." });

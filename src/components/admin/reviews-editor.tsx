@@ -11,7 +11,7 @@ import {
   signReviewUpload,
   updateReview,
 } from "@/app/admin/actions/reviews";
-import { MAX_UPLOAD_BYTES, MAX_UPLOAD_LABEL, UPLOAD_MIME_TYPES } from "@/lib/media";
+import { looksLikeUploadImage, MAX_UPLOAD_BYTES, wrongTypeMessage, MAX_UPLOAD_LABEL, UPLOAD_ACCEPT } from "@/lib/media";
 import { REVIEW_AUTHOR_MAX, REVIEW_BODY_MAX, REVIEW_SERVICE_MAX } from "@/lib/reviews";
 import { cn } from "@/lib/utils";
 import type { EditorState } from "@/server/admin/content";
@@ -58,7 +58,7 @@ function PhotoPicker({ current }: { current: string | null }) {
     if (fileRef.current) fileRef.current.value = "";
     if (!file) return;
     setError(undefined);
-    if (!UPLOAD_MIME_TYPES.includes(file.type)) return setError("Use a JPG, PNG or WebP photo.");
+    if (!looksLikeUploadImage(file)) return setError(wrongTypeMessage(file));
     if (file.size > MAX_UPLOAD_BYTES) return setError(`That photo is over ${MAX_UPLOAD_LABEL}.`);
     setProgress(0);
     try {
@@ -116,7 +116,7 @@ function PhotoPicker({ current }: { current: string | null }) {
         <input
           ref={fileRef}
           type="file"
-          accept={UPLOAD_MIME_TYPES.join(",")}
+          accept={UPLOAD_ACCEPT}
           className="hidden"
           onChange={(e) => onFile(e.target.files?.[0])}
         />

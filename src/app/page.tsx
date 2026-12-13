@@ -2,7 +2,7 @@ import { CartProvider } from "@/components/cart/cart-provider";
 import { Experience } from "@/components/site/experience";
 import { Faq } from "@/components/site/faq";
 import { FloatingWhatsApp } from "@/components/site/floating-whatsapp";
-import { Gallery } from "@/components/site/gallery";
+import { Results } from "@/components/site/results";
 import { Hero } from "@/components/site/hero";
 import { Marquee } from "@/components/site/marquee";
 import { Prices } from "@/components/site/prices";
@@ -38,8 +38,8 @@ export default async function Home() {
         <Services categories={categories} priceList={priceList} />
         <Story business={business} images={[images["story-1"], images["story-2"]]} />
         <Experience />
-        <Gallery
-          gallery={content.gallery}
+        <Results
+          results={content.results}
           instagram={business.instagram}
           instagramHandle={business.instagramHandle}
         />

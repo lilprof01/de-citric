@@ -47,14 +47,10 @@ export type Review = {
   image?: { src: string; width: number; height: number };
 };
 
-export type GalleryImage = {
-  id: string;
-  src: string;
-  alt: string;
-  label: string;
-  /** Set when `src` is her upload: the bundled photo to show if it fails to load. */
-  fallback?: string;
-};
+/** One side of a before/after result. No `src` = nothing uploaded yet (the site shows a placeholder frame). */
+export type ResultPhoto = { src?: string; alt: string };
+
+export type ResultPair = { id: string; before: ResultPhoto; after: ResultPhoto };
 
 export type OpeningHours = { days: string; hours: string };
 
@@ -130,7 +126,7 @@ export type SiteContent = {
   categories: Category[];
   priceList: PriceItem[];
   reviews: Review[];
-  gallery: GalleryImage[];
+  results: ResultPair[];
   images: Record<ImageKey, ImageDefault>;
 };
 
@@ -231,12 +227,11 @@ export const reviews: Review[] = [
   review(5, "Funmi K.", "Face care set", "Easy to order and quick replies."),
 ];
 
-export const galleryLabels = ["Lashes", "Glam", "Brows", "Nails", "Lashes", "Hair", "Studio", "Pedicure", "Brows"];
-
-export const gallery: GalleryImage[] = galleryLabels.map((label, i) => {
-  const { src, alt } = defaultImage(`gallery-${i + 1}` as ImageKey);
-  return { id: `g${i + 1}`, src, alt, label };
-});
+/** Default alt text for result photos (editable per photo in the back office). */
+export const resultAlt = {
+  before: "Customer's skin before using De-citric",
+  after: "Customer's skin after using De-citric",
+};
 
 export const story = {
   heading: "Made with care, for your glow.",
@@ -268,5 +263,5 @@ export const experienceSteps = [
 export const navLinks = [
   { href: "#services", label: "Collections" },
   { href: "#prices", label: "Shop" },
-  { href: "#gallery", label: "Results" },
+  { href: "#results", label: "Results" },
 ];

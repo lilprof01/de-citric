@@ -2,7 +2,7 @@
 
 import { refresh, updateTag } from "next/cache";
 import { z } from "zod";
-import { ALT_MAX, GALLERY_SLOTS, LABEL_MAX, mainSlots } from "@/lib/image-slots";
+import { ALT_MAX, mainSlots, RESULT_PAIRS } from "@/lib/image-slots";
 import { logActivity } from "@/server/activity";
 import { fields, firstIssue, SAVE_FAILED, text, type EditorState } from "@/server/admin/content";
 import { MANAGERS, requireRole } from "@/server/auth/session";
@@ -15,14 +15,14 @@ import { signUpload, type UploadSignature } from "@/server/media/cloudinary";
 const PATH = "/admin/images";
 const NO_SLOT = "That photo spot no longer exists. Reload the page.";
 
-type SlotKind = "main" | "category" | "gallery";
+type SlotKind = "main" | "category" | "result";
 
 /** Fixed keys, or `category:<slug>` for a category that exists (hidden ones included). */
 async function slotKind(key: unknown): Promise<SlotKind | null> {
   if (typeof key !== "string" || key.length > 80) return null;
   if (Object.hasOwn(mainSlots, key)) return "main";
-  const gallery = /^gallery-(\d)$/.exec(key);
-  if (gallery) return Number(gallery[1]) >= 1 && Number(gallery[1]) <= GALLERY_SLOTS ? "gallery" : null;
+  const result = /^result-(\d)-(?:before|after)$/.exec(key);
+  if (result) return Number(result[1]) >= 1 && Number(result[1]) <= RESULT_PAIRS ? "result" : null;
   if (key.startsWith(CATEGORY_PREFIX)) {
     const category = await getDb().category.findUnique({
       where: { slug: key.slice(CATEGORY_PREFIX.length) },
@@ -34,7 +34,7 @@ async function slotKind(key: unknown): Promise<SlotKind | null> {
 }
 
 function altEditable(key: string, kind: SlotKind) {
-  return kind === "gallery" || (kind === "main" && mainSlots[key as keyof typeof mainSlots].altEditable);
+  return kind === "result" || (kind === "main" && mainSlots[key as keyof typeof mainSlots].altEditable);
 }
 
 function saved() {
@@ -92,16 +92,17 @@ export async function saveImageUpload(key: string, publicId: string): Promise<Ed
   return { success: "Photo saved. It's on the site now." };
 }
 
-/** Back to the bundled photo. Her alt text goes too (it described her photo); the gallery caption stays. */
+/** Back to the bundled photo (or the empty frame for a result slot). Her alt text goes too: it described her photo. */
 export async function resetImage(key: string): Promise<EditorState> {
   const me = await requireRole(MANAGERS, PATH);
-  if (!(await slotKind(key))) return { error: NO_SLOT };
+  const kind = await slotKind(key);
+  if (!kind) return { error: NO_SLOT };
 
   let oldAssetId: string | null = null;
   try {
     const db = getDb();
     const before = await db.imageSlot.findUnique({ where: { key }, select: { assetId: true } });
-    if (!before?.assetId) return { success: "Already showing the default photo." };
+    if (!before?.assetId) return { success: kind === "result" ? "No photo here yet." : "Already showing the default photo." };
     oldAssetId = before.assetId;
     await db.imageSlot.update({ where: { key }, data: { assetId: null, alt: null } });
     await logActivity({ userId: me.id, action: "image.reset", entity: "ImageSlot", entityId: key, details: { key } });
@@ -112,29 +113,23 @@ export async function resetImage(key: string): Promise<EditorState> {
 
   saved();
   await removeIfUnused(oldAssetId);
-  return { success: "Default photo back on the site." };
+  return { success: kind === "result" ? "Photo removed." : "Default photo back on the site." };
 }
 
-const textSchema = z.object({
-  alt: text("Description", ALT_MAX).optional(),
-  label: text("Caption", LABEL_MAX).optional(),
-});
+const textSchema = z.object({ alt: text("Description", ALT_MAX).optional() });
 
-/** Alt text (hero, story, gallery) and the gallery caption. */
+/** Alt text (hero, story, results). */
 export async function saveImageText(_prev: EditorState, formData: FormData): Promise<EditorState> {
   const me = await requireRole(MANAGERS, PATH);
   const key = formData.get("key");
   const kind = await slotKind(key);
   if (!kind || typeof key !== "string") return { error: NO_SLOT };
 
-  const raw = fields(formData, ["alt", "label"] as const);
-  const parsed = textSchema.safeParse({
-    alt: altEditable(key, kind) ? raw.alt : undefined,
-    label: kind === "gallery" ? raw.label : undefined,
-  });
+  const raw = fields(formData, ["alt"] as const);
+  const parsed = textSchema.safeParse({ alt: altEditable(key, kind) ? raw.alt : undefined });
   if (!parsed.success) return { error: firstIssue(parsed.error) };
   const data = parsed.data;
-  if (data.alt === undefined && data.label === undefined) return { error: "This photo has no text to edit." };
+  if (data.alt === undefined) return { error: "This photo has no text to edit." };
 
   try {
     await getDb().imageSlot.upsert({ where: { key }, create: { key, ...data }, update: data });

@@ -1,7 +1,8 @@
 import "server-only";
 import { cacheTag } from "next/cache";
 import { imageDefaults, imageKeys, type ImageDefault, type ImageKey } from "@/content/images";
-import { galleryLabels, type GalleryImage } from "@/content/site";
+import { resultAlt, type ResultPair } from "@/content/site";
+import { RESULT_PAIRS, resultKey, type ResultSide } from "@/lib/image-slots";
 import { deliveryUrl } from "@/lib/media";
 import { getDb } from "@/server/db";
 import { contentTags, readOrFallback } from "./cache";
@@ -14,11 +15,11 @@ export type ImagesContent = {
    * back office, which have no bundled default (they fall back to the hero photo).
    */
   categoryUploads: Record<string, ImageDefault>;
-  /** The fixed gallery slots gallery-1..9. */
-  gallery: GalleryImage[];
+  /** The fixed before/after pairs result-1..6. A side without an upload has no `src`. */
+  results: ResultPair[];
 };
 
-type SlotOverride = { src?: string; alt?: string | null; label?: string | null };
+type SlotOverride = { src?: string; alt?: string | null };
 
 export const CATEGORY_PREFIX = "category:";
 
@@ -45,19 +46,17 @@ function resolve(overrides: Map<string, SlotOverride>): ImagesContent {
     categoryUploads[key.slice(CATEGORY_PREFIX.length)] = { src: o.src, alt: "", fallback: slotDefault(key).src };
   }
 
-  const gallery = galleryLabels.map((fallbackLabel, i) => {
-    const key = `gallery-${i + 1}` as ImageKey;
-    const img = images[key];
-    return {
-      id: `g${i + 1}`,
-      src: img.src,
-      alt: img.alt,
-      label: overrides.get(key)?.label ?? fallbackLabel,
-      ...(img.fallback ? { fallback: img.fallback } : {}),
-    };
-  });
+  const side = (n: number, which: ResultSide) => {
+    const o = overrides.get(resultKey(n, which));
+    return { ...(o?.src ? { src: o.src } : {}), alt: o?.alt ?? resultAlt[which] };
+  };
+  const results = Array.from({ length: RESULT_PAIRS }, (_, i) => ({
+    id: `r${i + 1}`,
+    before: side(i + 1, "before"),
+    after: side(i + 1, "after"),
+  }));
 
-  return { images, categoryUploads, gallery };
+  return { images, categoryUploads, results };
 }
 
 /** ImageSlot overrides. No row, or no asset, keeps the default photo from src/content/images.ts. */
@@ -69,11 +68,11 @@ export async function getImages(): Promise<ImagesContent> {
     "images",
     async () => {
       const rows = await getDb().imageSlot.findMany({
-        select: { key: true, alt: true, label: true, asset: { select: { url: true } } },
+        select: { key: true, alt: true, asset: { select: { url: true } } },
       });
       return resolve(
         new Map(
-          rows.map((r) => [r.key, { src: r.asset ? deliveryUrl(r.asset.url) : undefined, alt: r.alt, label: r.label }]),
+          rows.map((r) => [r.key, { src: r.asset ? deliveryUrl(r.asset.url) : undefined, alt: r.alt }]),
         ),
       );
     },

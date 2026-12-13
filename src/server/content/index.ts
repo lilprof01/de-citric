@@ -62,7 +62,7 @@ export async function getSiteContent(): Promise<SiteContent> {
     categories,
     priceList,
     reviews,
-    gallery: media.gallery,
+    results: media.results,
     images: media.images,
   };
 }

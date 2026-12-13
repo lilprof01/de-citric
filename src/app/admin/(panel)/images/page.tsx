@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
 import { ImageSection, type SlotView } from "@/components/admin/images-editor";
-import { galleryLabels } from "@/content/site";
-import { GALLERY_SLOTS, gallerySlotMeta, mainSlots, categorySlotMeta, type SlotMeta } from "@/lib/image-slots";
+import { resultAlt } from "@/content/site";
+import {
+  categorySlotMeta,
+  mainSlots,
+  RESULT_PAIRS,
+  RESULT_SIDES,
+  resultKey,
+  resultSlotMeta,
+  type SlotMeta,
+} from "@/lib/image-slots";
 import { deliveryUrl, MAX_UPLOAD_LABEL } from "@/lib/media";
 import { MANAGERS, requireRole } from "@/server/auth/session";
 import { CATEGORY_PREFIX, slotDefault } from "@/server/content/images";
@@ -13,7 +21,7 @@ export default async function ImagesPage() {
   await requireRole(MANAGERS, "/admin/images");
   const db = getDb();
   const [rows, categories] = await Promise.all([
-    db.imageSlot.findMany({ select: { key: true, alt: true, label: true, asset: { select: { url: true } } } }),
+    db.imageSlot.findMany({ select: { key: true, alt: true, asset: { select: { url: true } } } }),
     db.category.findMany({
       orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
       select: { slug: true, name: true, visible: true },
@@ -38,10 +46,21 @@ export default async function ImagesPage() {
   const categorySlots = categories.map((c) =>
     view(`${CATEGORY_PREFIX}${c.slug}`, { title: c.name, ...categorySlotMeta }, { hidden: !c.visible }),
   );
-  const gallery = Array.from({ length: GALLERY_SLOTS }, (_, i) => {
-    const key = `gallery-${i + 1}`;
-    return view(key, gallerySlotMeta(i + 1), { label: byKey.get(key)?.label ?? galleryLabels[i] });
-  });
+  // Result slots have no bundled photo: src "" = empty (the editor shows a placeholder).
+  const results = Array.from({ length: RESULT_PAIRS }, (_, i) =>
+    RESULT_SIDES.map((side) => {
+      const key = resultKey(i + 1, side);
+      const row = byKey.get(key);
+      return {
+        key,
+        ...resultSlotMeta(i + 1, side),
+        src: row?.asset ? deliveryUrl(row.asset.url) : "",
+        isUpload: Boolean(row?.asset),
+        alt: row?.alt ?? resultAlt[side],
+        noDefault: true,
+      } satisfies SlotView;
+    }),
+  ).flat();
 
   return (
     <div className="flex flex-col gap-12">
@@ -60,7 +79,11 @@ export default async function ImagesPage() {
         note="A category you add gets its own spot here. Until you upload one, it shows the main photo."
         slots={categorySlots}
       />
-      <ImageSection title="GALLERY" note="Nine fixed spots, in the order they appear." slots={gallery} />
+      <ImageSection
+        title="RESULTS (BEFORE / AFTER)"
+        note="Six before/after pairs, in the order they appear. Visitors drag a line across each pair to compare, so take both photos from the same angle, distance and light. Only post customers' photos with their permission. Until you upload a photo, the site shows an empty frame."
+        slots={results}
+      />
     </div>
   );
 }

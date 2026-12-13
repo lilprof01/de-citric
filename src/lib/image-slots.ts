@@ -33,14 +33,21 @@ export const categorySlotMeta: Omit<SlotMeta, "title"> = {
   altEditable: false,
 };
 
-export const GALLERY_SLOTS = 9;
+/** Before/after pairs in the Results section: keys result-1-before .. result-6-after. */
+export const RESULT_PAIRS = 6;
+export const RESULT_SIDES = ["before", "after"] as const;
+export type ResultSide = (typeof RESULT_SIDES)[number];
 
-export const gallerySlotMeta = (n: number): SlotMeta => ({
-  title: `Gallery ${n}`,
-  where: "The gallery strip. Tap opens it full size.",
-  aspect: "15 / 22",
+export const resultKey = (n: number, side: ResultSide) => `result-${n}-${side}`;
+
+export const resultSlotMeta = (n: number, side: ResultSide): SlotMeta => ({
+  title: `Result ${n}, ${side}`,
+  where:
+    side === "before"
+      ? "Results section, left of the slider. Take the after photo from the same angle and distance."
+      : "Results section, right of the slider. Same angle and distance as the before photo.",
+  aspect: "4 / 5",
   altEditable: true,
 });
 
 export const ALT_MAX = 150;
-export const LABEL_MAX = 24;

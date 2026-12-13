@@ -5,7 +5,7 @@
  */
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
-import { business, categories, gallery, payment, priceList, reviews } from "../src/content/site";
+import { business, categories, payment, priceList, reviews } from "../src/content/site";
 
 try {
   process.loadEnvFile(".env.local");
@@ -116,12 +116,6 @@ async function main() {
         sortOrder: i + 1,
       },
     });
-  }
-
-  // Gallery captions. No asset and no alt = bundled default photo + alt (src/content/images.ts).
-  for (const [i, g] of gallery.entries()) {
-    const key = `gallery-${i + 1}`;
-    await prisma.imageSlot.upsert({ where: { key }, update: {}, create: { key, label: g.label } });
   }
 
   const counts = {

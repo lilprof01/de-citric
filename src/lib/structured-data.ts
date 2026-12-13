@@ -33,11 +33,12 @@ function offer(item: PriceItem) {
 }
 
 /**
- * Her uploaded photos (hero, then gallery). Bundled stock defaults are never listed:
- * the Pexels licence must not imply they show her work. An upload carries `fallback`.
+ * Her uploaded photos (hero, story). Bundled stock defaults are never listed:
+ * the stock licence must not imply they show her work. An upload carries `fallback`.
+ * Before/after result photos are customers' skin, so they are left out on purpose.
  */
-function uploadedPhotos({ images, gallery }: Pick<SiteContent, "images" | "gallery">): string[] {
-  const urls = [images.hero, ...gallery].filter((img) => img.fallback).map((img) => img.src);
+function uploadedPhotos({ images }: Pick<SiteContent, "images">): string[] {
+  const urls = [images.hero, images["story-1"], images["story-2"]].filter((img) => img.fallback).map((img) => img.src);
   return [...new Set(urls)];
 }
 
@@ -45,7 +46,7 @@ function uploadedPhotos({ images, gallery }: Pick<SiteContent, "images" | "galle
 export function homeJsonLd(
   content: Pick<
     SiteContent,
-    "business" | "openingHours" | "categories" | "priceList" | "payment" | "images" | "gallery"
+    "business" | "openingHours" | "categories" | "priceList" | "payment" | "images"
   >,
 ) {
   const { business, priceList } = content;

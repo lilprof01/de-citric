@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowUp, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronDown, Trash2 } from "lucide-react";
 import { startTransition, useActionState, useState, useTransition } from "react";
 import type { EditorState } from "@/server/admin/content";
 import { cn } from "@/lib/utils";
@@ -150,7 +150,7 @@ export function RowTools({
   );
 }
 
-/** A collapsed row: summary line, opens into its edit form. */
+/** A collapsed row: summary line with an Edit/Close button, opens into its edit form. */
 export function EditorRow({
   title,
   meta,
@@ -165,16 +165,24 @@ export function EditorRow({
   children: React.ReactNode;
 }) {
   return (
-    <li className="py-4">
+    <li>
       <details className="group">
-        <summary className="flex cursor-pointer list-none flex-wrap items-baseline justify-between gap-x-4 gap-y-1 [&::-webkit-details-marker]:hidden">
-          <span className={cn("text-[16px] group-open:text-accent-ink", hidden && "text-muted")}>
-            {title}
-            {hidden && <span className="ml-2 text-[13px] tracking-[0.12em] text-muted">HIDDEN</span>}
+        <summary className="flex cursor-pointer list-none items-center gap-4 px-3 py-3 transition-colors hover:bg-surface group-open:bg-surface [&::-webkit-details-marker]:hidden">
+          <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <span className={cn("text-[16px] group-open:text-accent-ink", hidden && "text-muted")}>
+              {title}
+              {hidden && <span className="ml-2 text-[13px] tracking-[0.12em] text-muted">HIDDEN</span>}
+            </span>
+            <span className="text-[14px] text-muted">{meta}</span>
           </span>
-          <span className="text-[14px] text-muted">{meta}</span>
+          {/* Looks like a button; the whole summary line is the click target. */}
+          <span className="flex h-10 w-[92px] shrink-0 items-center justify-center gap-1.5 border border-line bg-bg text-[14px] transition-colors group-open:border-accent group-open:text-accent-ink">
+            <span className="group-open:hidden">Edit</span>
+            <span className="hidden group-open:inline">Close</span>
+            <ChevronDown className="size-4 transition-transform duration-300 group-open:rotate-180" aria-hidden />
+          </span>
         </summary>
-        <div className="mt-5 flex flex-col gap-5 border-l-2 border-accent/40 pl-4">
+        <div className="mt-5 mb-6 ml-3 flex flex-col gap-5 border-l-2 border-accent/40 pl-4">
           {children}
           {tools}
         </div>

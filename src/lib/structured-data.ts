@@ -71,7 +71,7 @@ export function homeJsonLd(
         telephone: business.phoneE164,
         ...(business.email && { email: business.email }),
         image: photos.length > 0 ? [shareImage, ...photos] : shareImage,
-        logo: `${business.url}/icon.svg`,
+        logo: `${business.url}/logo.png`,
         priceRange: "₦₦",
         currenciesAccepted: "NGN",
         paymentAccepted: "Bank transfer",

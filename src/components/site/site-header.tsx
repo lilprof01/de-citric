@@ -5,6 +5,7 @@ import { useLenis } from "lenis/react";
 import { useState } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
+import { Logo } from "@/components/logo";
 /** A sub-page link (none yet; kept for future collection pages). */
 type ServicePageLink = { slug: string; label: string; href: string };
 import { navLinks } from "@/content/site";
@@ -64,11 +65,10 @@ export function SiteHeader({
         <div className="container-luxe flex h-[76px] items-center justify-between gap-6 lg:h-[88px]">
           <a
             href={home ? "#top" : "/"}
-            className={cn("relative z-10 flex flex-col leading-none", open && "text-cream")}
+            className={cn("relative z-10 shrink-0 text-forest dark:text-cream", open && "text-cream")}
             aria-label={`${name} home`}
           >
-            <span className="whitespace-nowrap font-display text-[21px] tracking-[0.14em] sm:text-[24px] sm:tracking-[0.2em] lg:text-[28px]">DE-CITRIC</span>
-            <span className="mt-1 text-[9px] tracking-[0.42em] text-accent-ink">SKINCARE</span>
+            <Logo className="h-[52px] w-auto lg:h-[62px]" />
           </a>
 
           <nav

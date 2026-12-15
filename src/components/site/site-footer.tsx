@@ -1,4 +1,5 @@
 import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "@/components/icons";
+import { Logo } from "@/components/logo";
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 /** A sub-page link (none yet; kept for future collection pages). */
@@ -28,6 +29,7 @@ export function SiteFooter({
     <footer className="grain relative overflow-hidden bg-night pt-20 text-cream">
       <div className="container-luxe grid grid-cols-1 gap-12 pb-16 sm:grid-cols-2 lg:grid-cols-5">
         <div className="flex flex-col gap-4 lg:col-span-2">
+          <Logo title={business.name} className="mb-3 h-[84px] w-auto self-start" />
           <span className="text-[11px] tracking-[0.3em] text-citrus uppercase">{business.tagline}</span>
           <p className="max-w-[360px] font-display text-3xl leading-snug">Skincare made with care, delivered across Nigeria.</p>
           <div className="flex gap-2">

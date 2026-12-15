@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AdminNav } from "@/components/admin/nav";
 import { Skeleton } from "@/components/admin/skeleton";
+import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ANY_ROLE, requireRole } from "@/server/auth/session";
 
@@ -15,8 +16,8 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
     <div className="flex min-h-dvh flex-col md:flex-row">
       <aside className="flex flex-col gap-6 border-b border-line bg-surface px-5 py-4 md:sticky md:top-0 md:h-dvh md:w-60 md:shrink-0 md:border-r md:border-b-0 md:py-8">
         <div className="flex items-center justify-between">
-          <Link href="/admin" className="font-display text-2xl tracking-wide">
-            De-citric
+          <Link href="/admin" aria-label="De-citric admin overview" className="text-forest dark:text-cream">
+            <Logo className="h-12 w-auto md:h-16" />
           </Link>
           <ThemeToggle />
         </div>
